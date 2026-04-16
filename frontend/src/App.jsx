@@ -194,25 +194,44 @@ export default function App() {
       <main className="main-content">
 
         {/* Admin key and status — desktop only */}
-        <div className="admin-bar-desktop" style={{ padding: '12px 28px', borderBottom: '1px solid #e5e7eb', background: '#f9fafb' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+        <div className="admin-bar-desktop" style={{
+          padding: '10px 36px',
+          borderBottom: '1px solid rgba(0,0,0,0.06)',
+          background: 'rgba(248,250,252,0.95)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 16,
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <input
               type="password"
-              placeholder="Admin key"
+              placeholder="Enter admin key…"
               value={adminKey}
               onChange={(e) => { setAdminKey(e.target.value); setApiKey(e.target.value) }}
-              style={{ padding: '8px 12px', border: '1px solid #d1d5db', borderRadius: 6, fontSize: '0.9rem' }}
+              style={{
+                padding: '7px 14px',
+                border: '1.5px solid #e2e8f0',
+                borderRadius: 999,
+                fontSize: '0.85rem',
+                width: 220,
+                background: '#fff',
+                outline: 'none',
+                boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
+              }}
               aria-label="Admin API key"
             />
-            <div style={{ display:'flex', gap:6, alignItems: 'center' }}>
-              <div className={`status-dot ${online ? 'dot-green' : 'dot-red'}`} style={{ width:8, height:8 }} />
-              <span style={{ fontSize: '0.9rem', color: '#6b7280' }}>API {online ? 'Online' : 'Offline'}</span>
-            </div>
+          </div>
+          <div style={{ display:'flex', gap: 6, alignItems: 'center' }}>
+            <div className={`status-dot ${online ? 'dot-green' : 'dot-red'}`} />
+            <span style={{ fontSize: '0.8rem', fontWeight: 600, color: online ? '#059669' : '#dc2626' }}>
+              {online ? 'API Online' : 'API Offline'}
+            </span>
           </div>
         </div>
 
         {/* ── Padded content area ─────────────────────────────────── */}
-        <div style={{ padding: '24px 28px', display: 'flex', flexDirection: 'column', gap: 20, flex: 1 }}>
+        <div style={{ padding: '32px 36px', display: 'flex', flexDirection: 'column', gap: 24, flex: 1, maxWidth: 1260, width: '100%', alignSelf: 'center', boxSizing: 'border-box' }}>
 
         {/* Page header */}
         <div className="page-head fade-up" key={tab}>
