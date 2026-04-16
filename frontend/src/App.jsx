@@ -10,6 +10,7 @@ import AnalyticsPanel   from './AnalyticsPanel'
 import OddsPanel        from './OddsPanel'
 import MatchDetail      from './MatchDetail'
 import ResponsiveNav from './components/ResponsiveNav'
+import BottomNav     from './components/BottomNav'
 import { NAV_ITEMS } from './navConfig'
 import DashboardPage from './pages/DashboardPage'
 import PremiumMatchCard from './components/PremiumMatchCard'
@@ -187,14 +188,13 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      {/* ── Match detail modal ─────────────────────────────────── */}
       <ResponsiveNav items={NAV_ITEMS} activeId={tab} onNavigate={navigate} branding="VIT Predict" />
 
       {/* ── Main content ───────────────────────────────────────── */}
       <main className="main-content">
 
-        {/* Admin key and status */}
-        <div style={{ padding: '12px 28px', borderBottom: '1px solid #e5e7eb', background: '#f9fafb' }}>
+        {/* Admin key and status — desktop only */}
+        <div className="admin-bar-desktop" style={{ padding: '12px 28px', borderBottom: '1px solid #e5e7eb', background: '#f9fafb' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
             <input
               type="password"
@@ -600,6 +600,14 @@ export default function App() {
 
         </div>{/* end padded content area */}
       </main>
+
+      {/* ── Bottom Navigation — mobile only ────────────────────── */}
+      <BottomNav
+        activeId={tab}
+        onNavigate={navigate}
+        adminKey={adminKey}
+        onAdminKeyChange={(val) => { setAdminKey(val); setApiKey(val) }}
+      />
     </div>
   )
 }
