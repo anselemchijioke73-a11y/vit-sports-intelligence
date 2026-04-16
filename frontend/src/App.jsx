@@ -194,7 +194,7 @@ export default function App() {
       <main className="main-content">
 
         {/* Admin key and status */}
-        <div style={{ padding: '16px 20px', borderBottom: '1px solid #e5e7eb', background: '#f9fafb' }}>
+        <div style={{ padding: '12px 28px', borderBottom: '1px solid #e5e7eb', background: '#f9fafb' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
             <input
               type="password"
@@ -210,6 +210,9 @@ export default function App() {
             </div>
           </div>
         </div>
+
+        {/* ── Padded content area ─────────────────────────────────── */}
+        <div style={{ padding: '24px 28px', display: 'flex', flexDirection: 'column', gap: 20, flex: 1 }}>
 
         {/* Page header */}
         <div className="page-head fade-up" key={tab}>
@@ -595,6 +598,7 @@ export default function App() {
           </div>
         )}
 
+        </div>{/* end padded content area */}
       </main>
     </div>
   )
